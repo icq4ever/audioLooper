@@ -1,0 +1,13 @@
+[Unit]
+Description=Studio42 Audio Looper
+After=sound.target pipewire.service pipewire-pulse.service
+Wants=pipewire.service pipewire-pulse.service
+
+[Service]
+ExecStartPre=/usr/bin/amixer -c 0 set PCM 100%
+ExecStart=/home/studio42/audioLooper/audioLooper.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
